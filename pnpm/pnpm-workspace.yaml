@@ -12,3 +12,15 @@ packages:
   - "core/packages/volto-slate"
   - "core/packages/coresandbox"
   - "packages/*"
+
+# Gets the pnpm settings shared by all Volto projects and add-ons:
+# `overrides`, `allowBuilds` and `publicHoistPattern`.
+# See https://www.npmjs.com/package/@plone/pnpm-plugin-volto
+# This file replaces the one of the generated project, so it needs the same settings.
+configDependencies:
+  '@plone/pnpm-plugin-volto': ^19.9.0
+
+# pnpm doesn't install versions published less than a day ago.
+# The shared settings can carry security fixes, so get them as soon as they're released.
+minimumReleaseAgeExclude:
+  - '@plone/pnpm-plugin-volto'
